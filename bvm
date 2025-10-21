@@ -823,6 +823,13 @@ fi
 [ -z "$disksize" ] && disksize=40
 [ -z "$free_ram_goal" ] && free_ram_goal=100
 [ -z "$fullscreen" ] && fullscreen=false
+
+# [HH] Prompt to continue if default vm_username unchanged
+if [[ "${vm_username}" == "Win11ARM" ]]; then
+  read -rp "Default vm_username (${vm_username}) - continue y/n "
+  [[ ! $REPLY =~ [Yy] ]] && echo "(aborted - change vm_username in bvm-config)" && exit 99;
+fi
+
 if [ -z "$vm_mem" ];then
   #choose RAM to allocate to VM - 1GB less than total RAM
   vm_mem="$(($(awk '/MemTotal/ {print $2}' /proc/meminfo)/1024/1024))"

@@ -72,7 +72,9 @@ rdp_port=3389
 #For security, the VM's RDP port is only accessible on localhost, not on the LAN. To change that, replace 127.0.0.1 with 0.0.0.0
 #Do not change 3389 here with your value of rdp_port set above. This 3389 is the port on the Windows side that is redirected to $rdp_port, and will always be 3389.
 #Comment this line out to prevent the VM from connecting to the Internet. (untested)
-network_flags=(-netdev user,id=nic,hostfwd=tcp:127.0.0.1:${rdp_port}-:3389 -device virtio-net-pci,netdev=nic)
+###network_flags=(-netdev user,id=nic,hostfwd=tcp:127.0.0.1:${rdp_port}-:3389 -device virtio-net-pci,netdev=nic)
+# [HH] RDP listen on network
+network_flags=(-netdev user,id=nic,hostfwd=tcp:0.0.0.0:${rdp_port}-:3389 -device virtio-net-pci,netdev=nic)
 
 #To add flags to QEMU, nothing is stopping you from hijacking network_flags with whatever QEMU flags you want.
 

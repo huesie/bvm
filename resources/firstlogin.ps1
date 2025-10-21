@@ -61,7 +61,10 @@ Execute-Command 'reg add HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\P
 Execute-Command 'reg add "HKCU\Control Panel\Desktop" /v Wallpaper /t REG_SZ /d "C:\WINDOWS\web\wallpaper\Windows\img19.jpg" /f'
 
 # Activate Windows using a generic license key from microsoft
-Execute-Command 'slmgr /ipk VK7JG-NPHTM-C97JM-9MPGT-3V66T'
+###Execute-Command 'slmgr /ipk VK7JG-NPHTM-C97JM-9MPGT-3V66T'
+# [HH] Key for Win11 Enterprise Multisession for testing
+# Source: https://py-kms.readthedocs.io/en/latest/Keys.html#windows-10-windows-11
+Execute-Command 'slmgr /ipk CPWHC-NT2C7-VYW78-DHDB2-PG3GK'
 
 # Run debloat script and log output
 $DebloatScript = "E:\Win11Debloat\Win11Debloat.ps1"
